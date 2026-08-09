@@ -7,7 +7,7 @@ This target adds a GCC 15 variant for MOD Dwarf New while preserving the existin
 Goals:
 - keep the same target architecture as `moddwarf-new`
 - keep `glibc 2.27`
-- keep Linux headers `4.4.302`
+- update Linux headers `6.1.147`
 - keep `buildroot-2016.02`
 - minimize invasive changes
 - use GCC 15 for plugin builds
