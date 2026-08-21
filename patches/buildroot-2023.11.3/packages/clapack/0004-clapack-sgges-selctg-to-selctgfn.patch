@@ -8,24 +8,8 @@ diff --git a/SRC/sgges.c b/SRC/sgges.c
  
 -/* Subroutine */ int sgges_(char *jobvsl, char *jobvsr, char *sort, L_fp 
 -	selctg, integer *n, real *a, integer *lda, real *b, integer *ldb, 
-+/* Subroutine */ int sgges_(char *jobvsl, char *jobvsr, char *sort, L_fp 
-+	selctgfn, integer *n, real *a, integer *lda, real *b, integer *ldb, 
++/* Subroutine */ int sgges_(char *jobvsl, char *jobvsr, char *sort, logical
++	(*selctg)(real *, real *, real *), integer *n, real *a, integer *lda, real *b, integer *ldb,
  	integer *sdim, real *alphar, real *alphai, real *beta, real *vsl, 
  	integer *ldvsl, real *vsr, integer *ldvsr, real *work, integer *lwork, 
  	logical *bwork, integer *info)
-@@ -539,6 +539,6 @@
- 	i__1 = *n;
- 	for (i__ = 1; i__ <= i__1; ++i__) {
--	    bwork[i__] = (*selctg)(&alphar[i__], &alphai[i__], &beta[i__]);
-+	    bwork[i__] = (*selctgfn)(&alphar[i__], &alphai[i__], &beta[i__]);
- /* L10: */
- 	}
- 
-@@ -640,6 +640,6 @@
- 	i__1 = *n;
- 	for (i__ = 1; i__ <= i__1; ++i__) {
--	    cursl = (*selctg)(&alphar[i__], &alphai[i__], &beta[i__]);
-+	    cursl = (*selctgfn)(&alphar[i__], &alphai[i__], &beta[i__]);
- 	    if (alphai[i__] == 0.f) {
- 		if (cursl) {
- 		    ++(*sdim);

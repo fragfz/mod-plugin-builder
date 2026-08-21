@@ -8,24 +8,8 @@ diff --git a/SRC/sggesx.c b/SRC/sggesx.c
  
 -/* Subroutine */ int sggesx_(char *jobvsl, char *jobvsr, char *sort, L_fp 
 -	selctg, char *sense, integer *n, real *a, integer *lda, real *b, 
-+/* Subroutine */ int sggesx_(char *jobvsl, char *jobvsr, char *sort, L_fp 
-+	selctgfn, char *sense, integer *n, real *a, integer *lda, real *b, 
++/* Subroutine */ int sggesx_(char *jobvsl, char *jobvsr, char *sort, logical
++	(*selctg)(real *, real *, real *), char *sense, integer *n, real *a, integer *lda, real *b,
  	integer *ldb, integer *sdim, real *alphar, real *alphai, real *beta, 
  	real *vsl, integer *ldvsl, real *vsr, integer *ldvsr, real *rconde, 
  	real *rcondv, real *work, integer *lwork, integer *iwork, integer *
-@@ -638,6 +638,6 @@
- 	i__1 = *n;
- 	for (i__ = 1; i__ <= i__1; ++i__) {
--	    bwork[i__] = (*selctg)(&alphar[i__], &alphai[i__], &beta[i__]);
-+	    bwork[i__] = (*selctgfn)(&alphar[i__], &alphai[i__], &beta[i__]);
- /* L10: */
- 	}
- 
-@@ -763,6 +763,6 @@
- 	i__1 = *n;
- 	for (i__ = 1; i__ <= i__1; ++i__) {
--	    cursl = (*selctg)(&alphar[i__], &alphai[i__], &beta[i__]);
-+	    cursl = (*selctgfn)(&alphar[i__], &alphai[i__], &beta[i__]);
- 	    if (alphai[i__] == 0.f) {
- 		if (cursl) {
- 		    ++(*sdim);
