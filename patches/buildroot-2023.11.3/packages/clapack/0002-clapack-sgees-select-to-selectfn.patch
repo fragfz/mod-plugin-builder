@@ -1,0 +1,28 @@
+--- a/SRC/sgees.c
++++ b/SRC/sgees.c
+@@ -18,8 +18,8 @@
+ static integer c__1 = 1;
+ static integer c__0 = 0;
+ static integer c_n1 = -1;
+ 
+-/* Subroutine */ int sgees_(char *jobvs, char *sort, L_fp select, integer *n, 
++/* Subroutine */ int sgees_(char *jobvs, char *sort, L_fp selectfn, integer *n, 
+ 	real *a, integer *lda, integer *sdim, real *wr, real *wi, real *vs, 
+ 	integer *ldvs, real *work, integer *lwork, logical *bwork, integer *
+ 	info)
+@@ -388,6 +388,6 @@
+ 	i__1 = *n;
+ 	for (i__ = 1; i__ <= i__1; ++i__) {
+-	    bwork[i__] = (*select)(&wr[i__], &wi[i__]);
++	    bwork[i__] = (*selectfn)(&wr[i__], &wi[i__]);
+ /* L10: */
+ 	}
+ 
+@@ -504,6 +504,6 @@
+ 	i__1 = *n;
+ 	for (i__ = 1; i__ <= i__1; ++i__) {
+-	    cursl = (*select)(&wr[i__], &wi[i__]);
++	    cursl = (*selectfn)(&wr[i__], &wi[i__]);
+ 	    if (wi[i__] == 0.f) {
+ 		if (cursl) {
+ 		    ++(*sdim);
