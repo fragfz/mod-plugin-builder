@@ -1,3 +1,4 @@
+diff --git a/SRC/sgeesx.c b/SRC/sgeesx.c
 --- a/SRC/sgeesx.c
 +++ b/SRC/sgeesx.c
 @@ -18,9 +18,9 @@
