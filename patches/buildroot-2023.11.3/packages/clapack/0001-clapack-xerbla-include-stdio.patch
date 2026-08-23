@@ -1,0 +1,10 @@
+diff --git a/BLAS/SRC/xerbla.c b/BLAS/SRC/xerbla.c
+--- a/BLAS/SRC/xerbla.c
++++ b/BLAS/SRC/xerbla.c
+@@ -13,6 +13,7 @@
+ #include "f2c.h"
+ #include "blaswrap.h"
++#include <stdio.h>
+ 
+ /* Table of constant values */
+ 

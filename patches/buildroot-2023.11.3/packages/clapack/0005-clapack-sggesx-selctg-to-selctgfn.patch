@@ -1,0 +1,15 @@
+diff --git a/SRC/sggesx.c b/SRC/sggesx.c
+--- a/SRC/sggesx.c
++++ b/SRC/sggesx.c
+@@ -18,8 +18,8 @@
+ static integer c__1 = 1;
+ static integer c__0 = 0;
+ static integer c_n1 = -1;
+ 
+-/* Subroutine */ int sggesx_(char *jobvsl, char *jobvsr, char *sort, L_fp 
+-	selctg, char *sense, integer *n, real *a, integer *lda, real *b, 
++/* Subroutine */ int sggesx_(char *jobvsl, char *jobvsr, char *sort, logical
++	(*selctg)(real *, real *, real *), char *sense, integer *n, real *a, integer *lda, real *b,
+ 	integer *ldb, integer *sdim, real *alphar, real *alphai, real *beta, 
+ 	real *vsl, integer *ldvsl, real *vsr, integer *ldvsr, real *rconde, 
+ 	real *rcondv, real *work, integer *lwork, integer *iwork, integer *

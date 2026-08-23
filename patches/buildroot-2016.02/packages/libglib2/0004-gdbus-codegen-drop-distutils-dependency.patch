@@ -1,0 +1,61 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: GitHub Copilot <copilot@github.com>
+Date: Sun, 23 Aug 2026 10:05:00 +0000
+Subject: [PATCH] gdbus-codegen: drop distutils dependency
+
+Python 3.12 removed distutils from the standard library. GLib 2.46 still
+imports distutils.version in gdbus-codegen, which breaks host-libglib2 on
+modern Linux distributions before the rest of the toolchain can build.
+
+Replace the LooseVersion-based sort key with a small local parser so the
+code generator keeps the same version ordering without relying on any
+non-standard Python module.
+
+Signed-off-by: GitHub Copilot <copilot@github.com>
+---
+ gio/gdbus-2.0/codegen/utils.py | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
+
+diff --git a/gio/gdbus-2.0/codegen/utils.py b/gio/gdbus-2.0/codegen/utils.py
+index 9eaa7f8..f16e92c 100644
+--- a/gio/gdbus-2.0/codegen/utils.py
++++ b/gio/gdbus-2.0/codegen/utils.py
+@@ -17,7 +17,7 @@
+ #
+ # Author: David Zeuthen <davidz@redhat.com>
+ 
+-import distutils.version
++import re
+ 
+ def strip_dots(s):
+     ret = ''
+@@ -81,8 +81,27 @@ def lookup_brief_docs(annotations):
+         return s
+ 
+ def version_cmp_key(key):
++    def version_part(part):
++        if part.isdigit():
++            return (0, int(part))
++        return (1, part)
++
++    def version_key(version):
++        parts = []
++        for part in re.split(r'([0-9]+|[._+-])', version):
++            if not part or part in '._+-':
++                continue
++            parts.append(version_part(part))
++        return tuple(parts)
++
+     # If the 'since' version is empty put a 0 in its place as this will
+-    # allow LooseVersion to work and will always compare lower.
++    # compare lower than any real version.
++    #
++    # Keep the comparison loose so versions like "2.74.0" and "2.74.0-1"
++    # continue to sort naturally without depending on distutils, which was
++    # removed from Python 3.12.
+     v = key[0] if key[0] else '0'
+-    return (distutils.version.LooseVersion(v), key[1])
++    return (version_key(v), key[1])
+-- 
+2.43.0
+
